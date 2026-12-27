@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<base target="_top">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Getränkestrichliste Nord</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap">
+<style>
+:root{
+  --bg:#eceef1; --surface:#ffffff; --surface-2:#f5f6f8; --ink:#1a1f25; --muted:#5b6570; --line:#d3d8de;
+  --red:#af2b1e; --red-ink:#ffffff; --red-soft:#f6e3e0; --warn:#9a5b00; --warn-soft:#fbecd2; --free:#1f7a4a; --free-soft:#ddf1e6;
+  --c-water:#2f86c9; --c-beer:#d49a12; --c-cola:#6b3322; --c-orange:#ef8616; --c-spezi:#9b5a2e; --c-iso:#1fa596; --c-multi:#d9476c; --c-crate:#9c6a05; --c-wine:#7b1e3a; --c-grey:#7b8692;
+  --f-display:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;
+  --f-body:"Barlow",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){:root{
+  --bg:#121519; --surface:#1c2026; --surface-2:#232830; --ink:#eef1f4; --muted:#9aa4af; --line:#30363f;
+  --red:#d6412f; --red-soft:#3a1d19; --warn:#f0b04a; --warn-soft:#3a2c14; --free:#4fb982; --free-soft:#17301f; --c-cola:#a35a3e; --c-spezi:#c07a48; --c-crate:#c08a1e; --c-wine:#b4466a;
+  color-scheme:dark;
+}}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.45;-webkit-tap-highlight-color:transparent;min-height:100vh}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.wrap{max-width:1100px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+
+.top{background:var(--red);color:var(--red-ink);padding-top:env(safe-area-inset-top,0px)}
+.top .wrap{display:flex;align-items:center;gap:14px;padding-block:12px}
+.logo-plate{flex:none;background:#fff;border-radius:8px;padding:5px 10px;display:flex;align-items:center}
+.logo{display:block;height:44px;width:auto}
+.brand{display:flex;flex-direction:column;min-width:0}
+.brand small{font-family:var(--f-display);font-weight:600;letter-spacing:.12em;text-transform:uppercase;font-size:.8rem;opacity:.9}
+.brand strong{font-family:var(--f-display);font-weight:700;font-size:1.6rem;line-height:1.05}
+.banner{margin:0 0 16px;padding:12px 14px;border-radius:10px;background:var(--warn-soft);border:1px solid var(--warn)}
+
+main .wrap{padding-block:28px 40px}
+.eyebrow{font-family:var(--f-display);text-transform:uppercase;letter-spacing:.14em;font-weight:600;color:var(--muted);font-size:.85rem;margin:0 0 2px}
+h1,h2{font-family:var(--f-display);text-wrap:balance;margin:0;font-weight:700;line-height:1.05}
+h1{font-size:clamp(2.2rem,5vw,3.2rem)}
+h2{font-size:clamp(1.8rem,4vw,2.6rem)}
+.search-box{position:relative;margin-top:18px;max-width:720px}
+#q{width:100%;font-size:1.6rem;padding:18px 20px 18px 58px;border-radius:14px;border:2px solid var(--line);background:var(--surface)}
+#q:focus{border-color:var(--red);outline:none}
+.search-box svg{position:absolute;left:18px;top:50%;transform:translateY(-50%);width:26px;height:26px;color:var(--muted)}
+#sugg{list-style:none;margin:10px 0 0;padding:0;max-width:720px;display:grid;gap:8px}
+.person{width:100%;display:flex;align-items:center;gap:14px;text-align:left;background:var(--surface);border:1.5px solid var(--line);border-radius:12px;padding:12px 18px;font-size:1.3rem;min-height:64px}
+.person:hover,.person.active{border-color:var(--red);background:var(--red-soft)}
+.ini{width:40px;height:40px;border-radius:50%;background:var(--surface-2);border:1px solid var(--line);display:grid;place-items:center;font-family:var(--f-display);font-weight:700;font-size:1.05rem;flex:none}
+.person b{font-weight:600}
+#lastMe{margin-top:16px;max-width:720px}
+#lastMe .person{border-color:var(--red)}
+#lastMe small{display:block;font-size:.8rem;color:var(--muted)}
+.hint{color:var(--muted);margin-top:14px;max-width:720px}
+
+.member-head{display:flex;align-items:flex-start;gap:16px;flex-wrap:wrap}
+.member-head .grow{flex:1;min-width:0}
+.back{background:var(--surface);border:1.5px solid var(--line);border-radius:10px;padding:10px 16px;font-weight:600}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 14px;font-variant-numeric:tabular-nums;min-width:96px}
+.stat span{display:block;font-size:.75rem;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;font-weight:600}
+.stat b{font-family:var(--f-display);font-size:1.4rem;font-weight:700}
+#drinkGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px;margin-top:24px}
+.drink{position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:18px;min-height:150px;padding:18px;border-radius:16px;background:var(--surface);border:2px solid var(--line);text-align:left;transition:transform .08s ease,border-color .12s}
+.drink:hover{border-color:var(--dc)}
+.drink:active{transform:scale(.97)}
+.drink[disabled]{opacity:.5}
+.drink .cap{width:46px;height:46px;border-radius:50%;background:var(--dc);display:grid;place-items:center;color:#fff;font-family:var(--f-display);font-weight:700;font-size:1.1rem;box-shadow:inset 0 0 0 4px rgba(255,255,255,.25)}
+.drink .nm{font-family:var(--f-display);font-weight:700;font-size:1.9rem;line-height:1}
+.drink .pr{font-variant-numeric:tabular-nums;color:var(--muted);font-weight:600}
+.drink .cnt{position:absolute;top:14px;right:14px;min-width:30px;height:30px;padding:0 8px;border-radius:999px;background:var(--dc);color:#fff;font-weight:700;display:grid;place-items:center;font-variant-numeric:tabular-nums}
+.drink.flash{background:var(--surface-2);border-color:var(--dc)}
+.free{display:flex;align-items:center;gap:14px;width:100%;margin-top:20px;padding:14px 18px;border-radius:14px;border:2px dashed var(--free);background:var(--surface);text-align:left}
+.free b{display:block;font-family:var(--f-display);font-size:1.4rem;line-height:1.1}
+.free small{color:var(--muted);font-size:.9rem}
+.free i{flex:none;width:28px;height:28px;border-radius:8px;border:2px solid var(--free);display:grid;place-items:center;color:#fff;font-style:normal;font-weight:700}
+.free[aria-pressed=true]{border-style:solid;background:var(--free-soft)}
+.free[aria-pressed=true] i{background:var(--free)}
+.drink.is-free{border-color:var(--free)}
+.drink.is-free .pr{color:var(--free)}
+.done-row{margin-top:26px;display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.btn{border-radius:10px;padding:12px 20px;font-weight:600;border:1.5px solid var(--line);background:var(--surface)}
+.btn-red{background:var(--red);border-color:var(--red);color:var(--red-ink)}
+.btn-lg{font-size:1.25rem;padding:16px 30px;min-height:60px}
+.muted{color:var(--muted)}
+
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:30;background:var(--ink);color:var(--bg);border-radius:12px;padding:12px 14px 12px 18px;display:flex;align-items:center;gap:14px;box-shadow:0 10px 30px rgba(0,0,0,.25);width:max-content;max-width:calc(100% - 32px);font-size:1.1rem}
+#toast.err{background:var(--red);color:var(--red-ink)}
+#toast button{background:transparent;border:1.5px solid currentColor;color:inherit;border-radius:8px;padding:8px 14px;font-weight:600;flex:none}
+
+.pin-card{margin-top:18px;max-width:520px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px}
+.pin-card p{margin:0 0 14px}
+.pin-card label{display:block;font-weight:600;margin:14px 0 6px}
+.pin-in{width:100%;font-size:2rem;letter-spacing:.5em;text-align:center;padding:12px 14px;border-radius:12px;border:2px solid var(--line);background:var(--surface-2);font-variant-numeric:tabular-nums;font-family:var(--f-display)}
+.pin-in:focus{border-color:var(--red);outline:none}
+.pin-row{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:18px}
+.pin-err{color:var(--red);font-weight:600;min-height:1.4em;margin-top:12px}
+.linkbtn{background:none;border:none;padding:6px 0;color:var(--muted);text-decoration:underline;font-weight:600}
+.device-note{display:inline-block;margin-top:14px;font-size:.85rem;color:var(--muted);border:1px dashed var(--line);border-radius:8px;padding:4px 10px}
+
+@media (max-width:560px){
+  .brand strong{font-size:1.3rem}
+  .logo{height:34px}
+  .logo-plate{padding:4px 8px}
+  main .wrap{padding-block:20px 32px}
+  #q{font-size:1.3rem;padding:15px 16px 15px 52px}
+  #drinkGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:18px}
+  .drink{min-height:116px;padding:14px;gap:10px}
+  .drink .cap{width:38px;height:38px;font-size:1rem}
+  .drink .nm{font-size:1.5rem}
+  .member-head .grow{flex-basis:100%}
+  .member-head .back{order:-1}
+  .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .stat{min-width:0;padding:8px 10px}
+  .stat b{font-size:1.25rem}
+  .done-row .muted{font-size:.9rem}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <span class="logo-plate"><img class="logo" src="data:image/jpeg;base64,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" alt="Feuerwehr Berglen Nord" width="299" height="79"></span>
+    <div class="brand"><strong>Getränkestrichliste</strong></div>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <div class="banner" id="banner" hidden></div>
+
+    <section id="v-search" aria-labelledby="h-search">
+      <p class="eyebrow" id="yearLabel">Abrechnungsjahr</p>
+      <h1 id="h-search">Dein Name</h1>
+      <div id="lastMe" hidden></div>
+      <div class="search-box">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
+        <input id="q" type="text" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="Namen eingeben, z. B. Wil…" aria-label="Namen suchen" aria-controls="sugg">
+      </div>
+      <ul id="sugg" role="listbox" aria-label="Vorschläge"></ul>
+      <p class="hint" id="hint">Namensliste wird geladen …</p>
+      <span class="device-note" id="deviceNote" hidden>Freigeschaltetes Gerät – Buchen ohne PIN</span>
+    </section>
+
+    <section id="v-pin" hidden aria-labelledby="h-pin">
+      <div class="member-head">
+        <div class="grow">
+          <p class="eyebrow">Anmeldung für</p>
+          <h2 id="h-pin">–</h2>
+        </div>
+        <button class="back" id="pinBack" type="button">← Anderer Name</button>
+      </div>
+      <form class="pin-card" id="pinForm" autocomplete="off" novalidate>
+        <p id="pinText"></p>
+        <div id="fCode" hidden>
+          <label for="pinCode">Code aus der E-Mail</label>
+          <input class="pin-in" id="pinCode" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="one-time-code">
+        </div>
+        <label for="pin1" id="pin1Label">PIN</label>
+        <input class="pin-in" id="pin1" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4">
+        <div id="fPin2" hidden>
+          <label for="pin2">PIN wiederholen</label>
+          <input class="pin-in" id="pin2" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4">
+        </div>
+        <div class="pin-err" id="pinErr" role="alert"></div>
+        <div class="pin-row">
+          <button class="btn btn-red btn-lg" id="pinOk" type="submit">Anmelden</button>
+          <button class="linkbtn" id="pinForgot" type="button">PIN vergessen?</button>
+        </div>
+      </form>
+    </section>
+
+    <section id="v-drinks" hidden aria-labelledby="h-member">
+      <div class="member-head">
+        <div class="grow">
+          <p class="eyebrow">Gebucht wird für</p>
+          <h2 id="h-member">–</h2>
+          <div class="stats">
+            <div class="stat"><span id="stYear">Getränke</span><b id="stCount">…</b></div>
+            <div class="stat"><span>Summe</span><b id="stSum">…</b></div>
+            <div class="stat"><span>Offen</span><b id="stOpen">…</b></div>
+          </div>
+        </div>
+        <button class="back" id="back" type="button">← Anderer Name</button>
+      </div>
+      <button class="free" id="freeBtn" type="button" aria-pressed="false"><i id="freeTick" aria-hidden="true"></i><span><b>Freigetränk nach Einsatz</b><small id="freeInfo"></small></span></button>
+      <div id="drinkGrid"></div>
+      <div class="done-row">
+        <button class="btn btn-red btn-lg" id="done" type="button">Fertig</button>
+        <span class="muted">Jeder Tipp auf ein Getränk bucht eins. Nach 25 Sekunden ohne Eingabe geht es zurück zur Namenssuche.</span>
+      </div>
+    </section>
+  </div>
+</main>
+
+<div id="toast" hidden role="status" aria-live="polite"><span id="toastMsg"></span><button id="toastUndo" type="button" hidden>Rückgängig</button></div>
+
+<script>
+(function(){
+"use strict";
+var IDLE_MS = 25000;
+var LS_KEY = "ffwNord.lastMember";
+var LS_TOK = "ffwNord.tokens";   // persönliche Anmeldungen auf diesem Gerät: {Kamerad-ID: Token}
+var LS_DEV = "ffwNord.device";   // Freischaltung des Gemeinschafts-Tablets
+var AUTH_ERR = "ANMELDUNG:";
+var COLORS = ["water","beer","cola","orange","spezi","iso","multi","crate","wine","grey"];
+var isPhone = window.matchMedia("(max-width: 600px)").matches;
+
+/* ---------- Verbindung zu Google ----------
+   Diese Datei läuft an zwei Stellen: auf GitHub Pages (Anfragen ohne Google-Anmeldung, der Schlüssel
+   steht im Link hinter dem #) und wie früher direkt als Google-Seite. Lokal geöffnet: Vorschau. */
+var LS_SRC = "ffwNord.quelle";
+var GAS = !!(window.google && google.script && google.script.run);
+var HASH = GAS ? "" : location.hash.slice(1);
+var SRC = GAS ? "" : (function(){
+  var id = HASH.split("&")[0];
+  if (/^AKfycb[\w-]{20,200}$/.test(id)){ try { localStorage.setItem(LS_SRC, id); } catch(e){} return id; }
+  try { return localStorage.getItem(LS_SRC) || ""; } catch(e){ return ""; }
+})();
+var DEMO = !GAS && !SRC && /^(localhost|127\.0\.0\.1|)$/.test(location.hostname);
+if (SRC){ LS_TOK += "." + SRC; LS_DEV += "." + SRC; } // Anmeldungen gehören zu genau einer Liste
+if (!GAS) window.addEventListener("hashchange", function(){ location.reload(); });
+function call(fn){
+  var args = Array.prototype.slice.call(arguments, 1);
+  if (DEMO) return demo[fn].apply(null, args);
+  if (!GAS) return SRC ? post(fn, args, /^(getData|getStats|book)$/.test(fn) ? 1 : 0)
+                       : Promise.reject(new Error("Bitte den QR-Code im Gerätehaus scannen"));
+  return new Promise(function(res, rej){
+    var r = google.script.run.withSuccessHandler(res).withFailureHandler(rej);
+    r[fn].apply(r, args);
+  });
+}
+/** Anfrage ohne Cookies: So ist es egal, mit welchem Google-Konto das Handy angemeldet ist. */
+function post(fn, args, retries){
+  var ctl = new AbortController(), t = setTimeout(function(){ ctl.abort(); }, 40000);
+  return fetch("https://script.google.com/macros/s/" + SRC + "/exec", {
+    method:"POST", credentials:"omit", redirect:"follow", signal:ctl.signal, body:JSON.stringify({fn:fn, args:args})
+  }).then(function(r){ return r.json(); }).then(function(o){ clearTimeout(t); return o; }, function(){
+    clearTimeout(t);
+    if (retries > 0) return new Promise(function(r){ setTimeout(r, 1200); }).then(function(){ return post(fn, args, retries - 1); }).then(function(d){ return {ok:true, data:d}; });
+    throw new Error("Keine Verbindung. Bitte Internet prüfen und noch einmal versuchen.");
+  }).then(function(o){ if (!o.ok) throw new Error(o.error || "Unbekannter Fehler"); return o.data; });
+}
+function newId(){ return Array.prototype.map.call(crypto.getRandomValues(new Uint8Array(16)), function(b){ return ("0" + b.toString(16)).slice(-2); }).join(""); }
+var demo = (function(){
+  var drinks = [["Wasser",50,"water"],["Bier",150,"beer"],["Cola",100,"cola"],["Fanta",100,"orange"],["Spezi",100,"spezi"],["Iso",100,"iso"],["Multi",100,"multi"],["Kiste Bier",2500,"crate"],["Flasche Wein",600,"wine"]].map(function(d){ return {name:d[0], price:d[1], color:d[2], free:d[1]<=500}; });
+  // Vorschau: Anna hat die PIN 2580, Max und Paul haben noch keine. Code aus der „Mail“: 123456.
+  var members = [["B1","Beispiel","Anna"],["B2","Muster","Max"],["B3","Probe","Paul"]].map(function(m){ return {id:m[0], last:m[1], first:m[2]}; });
+  var pins = {B1:"2580"}, toks = {}, devs = {}, book = [];
+  function stats(id){ var c=0,t=0,f=0; book.forEach(function(b){ if(b.m!==id) return; if(b.f) f++; else {c++;t+=b.p;} }); return {year:2027, count:c, total:t, paid:0, free:f, freeToday:f}; }
+  function later(v){ return new Promise(function(r){ setTimeout(function(){ r(v); }, 250); }); }
+  function fail(msg){ return new Promise(function(_, rej){ setTimeout(function(){ rej(new Error(msg)); }, 250); }); }
+  function ok(id, auth){ return devs[auth] || toks[auth] === id; }
+  function tok(id){ var t = "t" + Math.random(); toks[t] = id; return t; }
+  return {
+    getData: function(){ return later({members:members.map(function(m){ return {id:m.id, last:m.last, first:m.first, pin:!!pins[m.id]}; }), drinks:drinks, year:2027, demo:true}); },
+    getStats: function(id, a){ return ok(id, a) ? later(stats(id)) : fail("ANMELDUNG: Bitte mit deiner PIN anmelden."); },
+    book: function(id, name, a, free){ if (!ok(id, a)) return fail("ANMELDUNG: Bitte mit deiner PIN anmelden."); var d = drinks.filter(function(x){return x.name===name;})[0]; var bid = String(Math.random()); book.push({id:bid, m:id, p:free?0:d.price, f:!!free}); return later({id:bid, stats:stats(id)}); },
+    undo: function(bid, id){ book = book.filter(function(b){ return b.id!==bid; }); return later({stats:stats(id)}); },
+    login: function(id, pin){ return pins[id] === pin ? later({token:tok(id), stats:stats(id)}) : fail("PIN falsch. Noch 4 Versuche."); },
+    setPin: function(id, pin){ if (pins[id]) return fail("Für diesen Namen ist bereits eine PIN festgelegt."); pins[id] = pin; return later({token:tok(id), stats:stats(id)}); },
+    requestPinReset: function(){ return later({sentTo:"a•••@example.org"}); },
+    resetPin: function(id, code, pin){ if (code !== "123456") return fail("Code falsch. Noch 4 Versuche."); pins[id] = pin; return later({token:tok(id), stats:stats(id)}); },
+    registerDevice: function(){ var t = "d" + Math.random(); devs[t] = true; return later({device:t}); }
+  };
+})();
+
+/* ---------- Hilfen ---------- */
+function $(id){ return document.getElementById(id); }
+function h(t, a){
+  var e = document.createElement(t); a = a || {};
+  Object.keys(a).forEach(function(k){ var v = a[k];
+    if (k === "class") e.className = v;
+    else if (k.indexOf("on") === 0) e.addEventListener(k.slice(2), v);
+    else if (k === "style") e.style.cssText = v;
+    else if (v === true) e.setAttribute(k, "");
+    else if (v !== false && v != null) e.setAttribute(k, v);
+  });
+  for (var i = 2; i < arguments.length; i++){ var x = arguments[i]; if (x == null || x === false) continue; e.append(x instanceof Node ? x : document.createTextNode(String(x))); }
+  return e;
+}
+var eur = new Intl.NumberFormat("de-DE",{style:"currency",currency:"EUR"});
+function money(c){ return eur.format((c||0)/100); }
+function fullName(m){ return m.first + " " + m.last; }
+function sortName(a,b){ return a.last.localeCompare(b.last,"de") || a.first.localeCompare(b.first,"de"); }
+function lsGet(){ try { return localStorage.getItem(LS_KEY); } catch(e){ return null; } }
+function lsSet(v){ try { localStorage.setItem(LS_KEY, v); } catch(e){} }
+function errText(e){ return (e && e.message) ? e.message.replace(/^Error:\s*/, "") : "Unbekannter Fehler"; }
+function isAuthErr(e){ return errText(e).indexOf(AUTH_ERR) === 0; }
+function tokAll(){ try { return JSON.parse(localStorage.getItem(LS_TOK) || "{}") || {}; } catch(e){ return {}; } }
+function tokGet(id){ return tokAll()[id] || null; }
+function tokSet(id, t){ var a = tokAll(); if (t) a[id] = t; else delete a[id]; try { localStorage.setItem(LS_TOK, JSON.stringify(a)); } catch(e){} }
+function devGet(){ try { return localStorage.getItem(LS_DEV); } catch(e){ return null; } }
+function devSet(t){ try { if (t) localStorage.setItem(LS_DEV, t); else localStorage.removeItem(LS_DEV); } catch(e){} }
+
+var S = { members:[], drinks:[], year:new Date().getFullYear(), loaded:false, current:null, auth:null, stats:null, session:{}, last:null, free:false, pauseUntil:0 };
+
+/* ---------- Suche ---------- */
+function normA(s){ return s.toLowerCase().replace(/ä/g,"ae").replace(/ö/g,"oe").replace(/ü/g,"ue").replace(/ß/g,"ss").normalize("NFD").replace(/[̀-ͯ]/g,""); }
+function normB(s){ return s.toLowerCase().replace(/ß/g,"ss").normalize("NFD").replace(/[̀-ͯ]/g,""); }
+function search(q){
+  var toks = q.trim().split(/\s+/).filter(Boolean);
+  if (!toks.length) return [];
+  var out = [];
+  S.members.forEach(function(m){
+    var words = (m.first + " " + m.last).split(/[\s-]+/).filter(Boolean);
+    var keys = []; words.forEach(function(w){ keys.push(normA(w), normB(w)); });
+    var full = [normA(fullName(m)), normB(fullName(m)), normA(m.last+" "+m.first), normB(m.last+" "+m.first)];
+    var score = 0, ok = true;
+    toks.forEach(function(t){
+      if (!ok) return;
+      var ta = normA(t), tb = normB(t);
+      if (keys.some(function(k){ return k.indexOf(ta) === 0 || k.indexOf(tb) === 0; })) score += 3;
+      else if (full.some(function(f){ return f.indexOf(ta) >= 0 || f.indexOf(tb) >= 0; })) score += 1;
+      else ok = false;
+    });
+    if (!ok) return;
+    var t0a = normA(toks[0]), t0b = normB(toks[0]);
+    if (normA(m.last).indexOf(t0a) === 0 || normB(m.last).indexOf(t0b) === 0) score += 1;
+    out.push({m:m, s:score});
+  });
+  out.sort(function(a,b){ return b.s - a.s || sortName(a.m,b.m); });
+  return out.slice(0, 8).map(function(x){ return x.m; });
+}
+var suggIdx = 0, suggList = [];
+function personBtn(m, extra){
+  return h("button",{type:"button", class:"person", onclick:function(){ selectMember(m); }},
+    h("span",{class:"ini"}, (m.first[0] + m.last[0]).toUpperCase()),
+    h("span",{}, extra || null, m.first + " ", h("b",{}, m.last)));
+}
+function renderSuggest(){
+  var q = $("q").value;
+  suggList = search(q); suggIdx = 0;
+  var ul = $("sugg"); ul.replaceChildren();
+  suggList.forEach(function(m,i){ var b = personBtn(m); b.setAttribute("role","option"); if (i === 0){ b.classList.add("active"); } ul.append(h("li",{}, b)); });
+  var hint = $("hint");
+  if (!S.loaded) hint.textContent = "Namensliste wird geladen …";
+  else if (!S.members.length) hint.textContent = "Noch keine Kameraden eingetragen. Bitte beim Kassenwart melden.";
+  else if (q.trim() && !suggList.length) hint.textContent = "Kein Kamerad gefunden für „" + q.trim() + "“. Bitte Schreibweise prüfen oder beim Kassenwart melden.";
+  else if (!q.trim()) hint.textContent = "Tippe die ersten Buchstaben deines Vor- oder Nachnamens und wähle dich aus der Liste.";
+  else hint.textContent = "";
+  renderLastMe();
+}
+function renderLastMe(){
+  var box = $("lastMe"); box.replaceChildren();
+  var id = devGet() ? null : lsGet();
+  var m = id && tokGet(id) && S.members.filter(function(x){ return x.id === id; })[0];
+  if (!m || $("q").value.trim()){ box.hidden = true; return; }
+  box.append(personBtn(m, h("small",{}, "Weiter als")));
+  box.hidden = false;
+}
+function moveSugg(d){
+  if (!suggList.length) return;
+  suggIdx = (suggIdx + d + suggList.length) % suggList.length;
+  Array.prototype.forEach.call($("sugg").querySelectorAll("button"), function(b,i){ b.classList.toggle("active", i === suggIdx); });
+}
+$("q").addEventListener("input", renderSuggest);
+$("q").addEventListener("keydown", function(e){
+  if (e.key === "ArrowDown"){ e.preventDefault(); moveSugg(1); }
+  else if (e.key === "ArrowUp"){ e.preventDefault(); moveSugg(-1); }
+  else if (e.key === "Enter" && suggList[suggIdx]){ e.preventDefault(); selectMember(suggList[suggIdx]); }
+});
+
+/* ---------- Getränke ---------- */
+var idleTimer = null;
+function armIdle(){ clearTimeout(idleTimer); idleTimer = setTimeout(function(){ if (!$("v-drinks").hidden) toSearch(); }, IDLE_MS); }
+document.addEventListener("pointerdown", function(){ if (!$("v-drinks").hidden) armIdle(); }, {passive:true});
+
+function selectMember(m){
+  var auth = devGet() || tokGet(m.id);
+  if (auth) openDrinks(m, auth);
+  else openPin(m, m.pin ? "login" : "set");
+}
+function openDrinks(m, auth, stats){
+  S.current = m; S.auth = auth; S.session = {}; S.free = false; S.stats = stats || null;
+  if (!devGet()) lsSet(m.id);
+  $("v-search").hidden = true; $("v-pin").hidden = true; $("v-drinks").hidden = false;
+  renderMember(); armIdle(); keepAwake(); window.scrollTo(0,0);
+  if (!stats) call("getStats", m.id, auth).then(function(st){ if (S.current === m){ S.stats = st; renderStats(); } }).catch(function(e){ if (isAuthErr(e)) authLost(m); });
+}
+/** Anmeldung ungültig (PIN zurückgesetzt oder Tablet-Freischaltung aufgehoben): neu anmelden. */
+function authLost(m){
+  if (devGet()) { devSet(null); renderDeviceNote(); }
+  tokSet(m.id, null);
+  openPin(m, m.pin ? "login" : "set", "Bitte melde dich erneut mit deiner PIN an.");
+}
+function toSearch(){
+  clearTimeout(idleTimer); S.current = null; S.auth = null;
+  $("v-drinks").hidden = true; $("v-pin").hidden = true; $("v-search").hidden = false;
+  $("q").value = ""; renderSuggest();
+  if (!isPhone) setTimeout(function(){ $("q").focus(); }, 50);
+}
+function renderStats(){
+  var st = S.stats;
+  $("stYear").textContent = isPhone ? "Getränke" : "Getränke " + S.year;
+  $("stCount").textContent = st ? st.count : "…";
+  $("stSum").textContent = st ? money(st.total) : "…";
+  $("stOpen").textContent = st ? money(Math.max(0, st.total - st.paid)) : "…";
+  renderFree();
+}
+/* ---------- Freigetränk nach Einsatz ---------- */
+function renderFree(){
+  var st = S.stats || {}, n = st.freeToday || 0;
+  $("freeBtn").hidden = !S.drinks.some(function(d){ return d.free; });
+  $("freeBtn").setAttribute("aria-pressed", S.free ? "true" : "false");
+  $("freeTick").textContent = S.free ? "✓" : "";
+  $("freeInfo").textContent = S.free ? "Jetzt dein Getränk antippen – es kostet nichts."
+    : n ? "Heute schon " + n + " gebucht. Pro Einsatz gibt es eins."
+    : "Warst du beim Einsatz dabei? Hier tippen, dann ein Getränk wählen.";
+}
+$("freeBtn").addEventListener("click", function(){ S.free = !S.free; renderMember(); });
+function renderMember(){
+  var m = S.current; if (!m) return;
+  $("h-member").textContent = fullName(m);
+  renderStats();
+  var g = $("drinkGrid"); g.replaceChildren();
+  S.drinks.forEach(function(d){
+    var n = S.session[d.name] || 0;
+    var col = COLORS.indexOf(d.color) >= 0 ? d.color : "grey";
+    var no = S.free && !d.free;
+    g.append(h("button",{type:"button", disabled:no, class:"drink" + (S.free && d.free ? " is-free" : ""), "data-name":d.name, style:"--dc:var(--c-" + col + ")", onclick:function(){ bookDrink(d); }},
+      n ? h("span",{class:"cnt"}, "+" + n) : null,
+      h("span",{class:"cap","aria-hidden":"true"}, d.name.slice(0,2)),
+      h("span",{}, h("span",{class:"nm"}, d.name), h("br"), h("span",{class:"pr"}, no ? "kein Freigetränk" : S.free ? "0,00 € · frei" : money(d.price)))));
+  });
+}
+var chain = Promise.resolve();
+function bookDrink(d){
+  var m = S.current, auth = S.auth, free = S.free;
+  if (Date.now() < S.pauseUntil) return; // Doppeltipp nach einem Freigetränk soll kein bezahltes Getränk buchen
+  if (free){ S.free = false; S.pauseUntil = Date.now() + 800; }
+  var reqId = newId();
+  var what = free ? d.name + " als Freigetränk" : d.name;
+  S.session[d.name] = (S.session[d.name] || 0) + 1;
+  renderMember();
+  var btn = $("drinkGrid").querySelector('[data-name="' + CSS.escape(d.name) + '"]');
+  if (btn){ btn.classList.add("flash"); setTimeout(function(){ btn.classList.remove("flash"); }, 250); }
+  toast("1× " + what + " wird gebucht …");
+  chain = chain.then(function(){ return call("book", m.id, d.name, auth, free, reqId); }).then(function(res){
+    S.last = {id:res.id, memberId:m.id, auth:auth, drink:d.name, label:what + " für " + fullName(m)};
+    if (S.current === m){ S.stats = res.stats; renderStats(); }
+    toast("1× " + what + " gebucht für " + fullName(m), true);
+  }).catch(function(e){
+    S.session[d.name] = Math.max(0, (S.session[d.name] || 1) - 1);
+    if (isAuthErr(e)){ toast("Nicht gebucht – bitte neu anmelden.", false, true); if (S.current === m) authLost(m); return; }
+    if (S.current === m) renderMember();
+    toast("Buchung fehlgeschlagen: " + errText(e), false, true);
+  });
+}
+function undoLast(){
+  var lb = S.last; if (!lb) return;
+  S.last = null; hideToast();
+  chain = chain.then(function(){ return call("undo", lb.id, lb.memberId, lb.auth); }).then(function(res){
+    if (S.current && S.current.id === lb.memberId){
+      if (S.session[lb.drink]) S.session[lb.drink]--;
+      S.stats = res.stats; renderMember();
+    }
+    toast("Storniert: " + lb.label);
+  }).catch(function(e){ toast(errText(e), false, true); });
+}
+$("back").addEventListener("click", toSearch);
+$("done").addEventListener("click", toSearch);
+
+/* ---------- PIN: anmelden, festlegen, vergessen ---------- */
+var P = { m:null, mode:"login", sentTo:"", busy:false };
+var PIN_TEXT = {
+  login: "Gib deine persönliche PIN ein. Auf diesem Gerät musst du das nur einmal machen.",
+  set:   "Für dich ist noch keine PIN festgelegt. Lege jetzt deine persönliche 4-stellige PIN fest. Du brauchst sie nur beim ersten Mal auf einem Gerät. Danach bekommst du eine Info-Mail.",
+  reset: ""
+};
+function openPin(m, mode, msg){
+  P.m = m; P.mode = mode; P.busy = false;
+  $("v-search").hidden = true; $("v-drinks").hidden = true; $("v-pin").hidden = false;
+  clearTimeout(idleTimer);
+  $("h-pin").textContent = fullName(m);
+  $("pinText").textContent = mode === "reset"
+    ? "Wir haben dir einen Code an " + P.sentTo + " geschickt (bitte auch im Spam-Ordner schauen). Gib ihn hier ein und lege eine neue PIN fest."
+    : PIN_TEXT[mode];
+  $("fCode").hidden = mode !== "reset";
+  $("fPin2").hidden = mode === "login";
+  $("pin1Label").textContent = mode === "login" ? "PIN" : "Neue PIN (4 Ziffern)";
+  $("pinOk").textContent = mode === "login" ? "Anmelden" : mode === "set" ? "PIN festlegen" : "Neue PIN speichern";
+  $("pinOk").disabled = false;
+  $("pinForgot").hidden = mode !== "login";
+  ["pinCode","pin1","pin2"].forEach(function(id){ $(id).value = ""; });
+  $("pinErr").textContent = msg || "";
+  window.scrollTo(0,0);
+  setTimeout(function(){ $(mode === "reset" ? "pinCode" : "pin1").focus(); }, 50);
+}
+function pinErr(t){ $("pinErr").textContent = t; }
+function pinSuccess(m, res, note){
+  tokSet(m.id, res.token); m.pin = true;
+  openDrinks(m, res.token, res.stats);
+  if (note) toast(note);
+}
+$("pinForm").addEventListener("submit", function(e){
+  e.preventDefault();
+  if (P.busy) return;
+  var m = P.m, mode = P.mode;
+  var p1 = $("pin1").value.trim(), p2 = $("pin2").value.trim(), code = $("pinCode").value.trim();
+  if (mode === "reset" && !/^\d{6}$/.test(code)) return pinErr("Bitte den 6-stelligen Code aus der E-Mail eingeben.");
+  if (!/^\d{4}$/.test(p1)) return pinErr("Die PIN besteht aus genau 4 Ziffern.");
+  if (mode !== "login" && p1 !== p2) return pinErr("Die beiden PINs stimmen nicht überein.");
+  P.busy = true; $("pinOk").disabled = true; pinErr("");
+  var req = mode === "login" ? call("login", m.id, p1)
+          : mode === "set"   ? call("setPin", m.id, p1)
+          :                    call("resetPin", m.id, code, p1);
+  req.then(function(res){
+    pinSuccess(m, res, mode === "set" ? "PIN festgelegt. Du bekommst gleich eine Info-Mail." : mode === "reset" ? "Neue PIN gespeichert." : null);
+  }).catch(function(err){
+    P.busy = false; $("pinOk").disabled = false;
+    var t = errText(err);
+    if (mode === "login" && /noch keine PIN/.test(t)){ m.pin = false; return openPin(m, "set", "Deine PIN wurde zurückgesetzt. Bitte lege eine neue fest."); }
+    if (mode === "set" && /bereits eine PIN/.test(t)){ m.pin = true; return openPin(m, "login", "Für diesen Namen gibt es schon eine PIN. Bitte anmelden."); }
+    $("pin1").value = ""; $("pin2").value = "";
+    pinErr(t);
+  });
+});
+$("pinForgot").addEventListener("click", function(){
+  if (P.busy) return;
+  var m = P.m; P.busy = true; pinErr("Code wird verschickt …");
+  call("requestPinReset", m.id).then(function(r){ P.sentTo = r.sentTo; openPin(m, "reset"); })
+    .catch(function(e){ P.busy = false; pinErr(errText(e)); });
+});
+$("pinBack").addEventListener("click", toSearch);
+
+/* ---------- Gemeinschafts-Tablet freischalten (Link aus dem Tabellen-Menü) ---------- */
+function renderDeviceNote(){ $("deviceNote").hidden = !devGet(); }
+function enrollWith(code){
+  if (!code || devGet()) return;
+  call("registerDevice", code).then(function(r){
+    devSet(r.device); renderDeviceNote(); renderSuggest();
+    var b = $("banner"); b.hidden = false; b.textContent = "Dieses Gerät ist jetzt freigeschaltet: Hier wird ohne PIN gebucht. Bitte nur auf dem Tablet im Gerätehaus verwenden.";
+  }).catch(function(e){ var b = $("banner"); b.hidden = false; b.textContent = errText(e); });
+}
+function enroll(){
+  if (DEMO){ try { enrollWith(new URLSearchParams(location.search).get("geraet")); } catch(e){} return; }
+  if (!GAS){
+    var c = /(?:^|&)geraet=([a-z0-9]+)/i.exec(HASH);
+    if (c){ history.replaceState(null, "", location.pathname + "#" + SRC); enrollWith(c[1]); }
+    return;
+  }
+  if (google.script.url) google.script.url.getLocation(function(loc){ enrollWith(loc.parameter && loc.parameter.geraet); });
+}
+
+/* ---------- Hinweis-Leiste ---------- */
+var toastTimer = null;
+function toast(msg, undo, err){
+  $("toastMsg").textContent = msg;
+  $("toastUndo").hidden = !undo;
+  $("toast").classList.toggle("err", !!err);
+  $("toast").hidden = false;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(hideToast, undo ? 7000 : err ? 6000 : 4000);
+}
+function hideToast(){ $("toast").hidden = true; }
+$("toastUndo").addEventListener("click", undoLast);
+
+/* ---------- Bildschirm wach halten (Tablet) ---------- */
+var wake = null;
+function keepAwake(){
+  try { if (!wake && navigator.wakeLock) navigator.wakeLock.request("screen").then(function(w){ wake = w; w.addEventListener("release", function(){ wake = null; }); }).catch(function(){}); } catch(e){}
+}
+document.addEventListener("visibilitychange", function(){ if (document.visibilityState === "visible" && !isPhone) keepAwake(); });
+
+/* ---------- Start ---------- */
+function load(){
+  call("getData").then(function(d){
+    S.members = d.members.slice().sort(sortName);
+    S.drinks = d.drinks; S.year = d.year; S.loaded = true;
+    $("yearLabel").textContent = "Abrechnungsjahr " + d.year;
+    if (d.demo){ var b = $("banner"); b.hidden = false; b.textContent = "Vorschau ohne Google: Es werden Beispielnamen gezeigt und nichts gespeichert."; }
+    renderSuggest();
+  }).catch(function(e){
+    var b = $("banner"); b.hidden = false;
+    b.textContent = !GAS && !SRC ? "Bitte öffne die Strichliste über den QR-Code im Gerätehaus. Dieser Link ist unvollständig."
+      : "Die Strichliste konnte nicht geladen werden (" + errText(e) + "). Bitte Seite neu laden.";
+    if (!S.loaded) $("hint").textContent = "";
+  });
+}
+renderDeviceNote();
+enroll();
+load();
+// Tablet bleibt lange offen: Namen und Preise alle 30 Minuten neu laden (nur auf der Suchseite).
+setInterval(function(){ if (!$("v-search").hidden && !$("q").value) load(); }, 30 * 60 * 1000);
+if (!isPhone) setTimeout(function(){ $("q").focus(); }, 100);
+})();
+</script>
+</body>
+</html>
